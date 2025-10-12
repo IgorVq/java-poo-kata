@@ -78,8 +78,6 @@ class EncapsulationRefactorTest {
     assertEquals(0.0, invokeGetBalance(account), 0.001);
   }
 
-  // ======== Bonus ==========
-
   @Test
   void depositShouldNotIncreaseBalanceWhenAmountIsNegative() {
     BankAccount account = new BankAccount("Bob", 100.0);

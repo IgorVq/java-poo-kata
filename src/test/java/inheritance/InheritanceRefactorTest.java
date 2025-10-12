@@ -8,7 +8,7 @@ import java.lang.reflect.Modifier;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class InheritanceRefactorTest {
+class InheritanceRefactorTest {
 
   @Nested
   class EmployeeTest {
