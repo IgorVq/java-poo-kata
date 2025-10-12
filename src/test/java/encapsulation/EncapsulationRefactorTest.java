@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
-class EncapsulationTest {
+class EncapsulationRefactorTest {
 
   @Test
   void ownerField() throws NoSuchFieldException {
