@@ -2,18 +2,21 @@ package inheritance;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@DisplayName("Inheritance - Employee refactoring tests")
 class InheritanceRefactorTest {
 
   @Nested
   class EmployeeTest {
 
     @Test
+    @DisplayName("Employee.calculateSalary() should return the base salary")
     void calculateSalary_shouldReturnBaseSalary() {
       Employee employee = new Employee("Alice", 1200.0);
 
@@ -21,6 +24,7 @@ class InheritanceRefactorTest {
     }
 
     @Test
+    @DisplayName("Employee.getDetails() should contain the name, role, and salary")
     void getDetails_shouldContainNameRoleAndSalary() {
       Employee employee = new Employee("Bob", 1000.0);
 

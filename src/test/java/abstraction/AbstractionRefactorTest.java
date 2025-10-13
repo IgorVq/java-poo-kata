@@ -2,6 +2,7 @@ package abstraction;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -9,17 +10,20 @@ import java.lang.reflect.Modifier;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@DisplayName("Abstraction - Shape refactoring tests")
 class AbstractionRefactorTest {
 
   @Nested
   class ShapeTest {
 
     @Test
+    @DisplayName("Shape class should be abstract")
     void classShouldBeAbstract() {
       assertTrue(Modifier.isAbstract(Shape.class.getModifiers()));
     }
 
     @Test
+    @DisplayName("Shape.area() should be abstract and return a double")
     void areaShouldBeAbstractMethod() throws Exception {
       Method area = Shape.class.getDeclaredMethod("area");
 
@@ -29,6 +33,7 @@ class AbstractionRefactorTest {
     }
 
     @Test
+    @DisplayName("Shape's common field 'name' should be private and of type String")
     void commonField_name_shouldBePrivate() throws Exception {
       Field name = Shape.class.getDeclaredField("name");
 
@@ -38,6 +43,7 @@ class AbstractionRefactorTest {
     }
 
     @Test
+    @DisplayName("getDetails() should use polymorphism and include the result of area()")
     void getDetails_shouldUsePolymorphismCallingArea() {
       class FakeShape extends Shape {
         public FakeShape(String name) { super(name); }
@@ -56,16 +62,19 @@ class AbstractionRefactorTest {
   class CircleTest {
 
     @Test
+    @DisplayName("Circle should extend Shape")
     void shouldExtendShape() {
       assertEquals(Shape.class, Circle.class.getSuperclass());
     }
 
     @Test
+    @DisplayName("Circle should not redeclare Shape's common field 'name'")
     void shouldNotRedeclareCommonFields() {
       assertThrows(NoSuchFieldException.class, () -> Circle.class.getDeclaredField("name"));
     }
 
     @Test
+    @DisplayName("Field 'radius' should exist in Circle and be private (double)")
     void radiusFieldShouldExistAndBePrivate() throws Exception {
       Field radius = Circle.class.getDeclaredField("radius");
 
@@ -75,6 +84,7 @@ class AbstractionRefactorTest {
     }
 
     @Test
+    @DisplayName("Circle.area() should compute πr²")
     void area_shouldComputePiR2() {
       Circle circle = new Circle("C1", 2.0);
 
@@ -82,6 +92,7 @@ class AbstractionRefactorTest {
     }
 
     @Test
+    @DisplayName("Circle.getDetails() should mention 'Circle' and display the correct area")
     void getDetails_shouldMentionCircleAndCorrectArea() {
       Circle circle = new Circle("Round", 3.0);
 
@@ -97,16 +108,19 @@ class AbstractionRefactorTest {
   class RectangleTest {
 
     @Test
+    @DisplayName("Rectangle should extend Shape")
     void shouldExtendShape() {
       assertEquals(Shape.class, Rectangle.class.getSuperclass());
     }
 
     @Test
+    @DisplayName("Rectangle should not redeclare Shape's common field 'name'")
     void shouldNotRedeclareCommonFields() {
       assertThrows(NoSuchFieldException.class, () -> Rectangle.class.getDeclaredField("name"));
     }
 
     @Test
+    @DisplayName("Fields 'width' and 'height' should exist in Rectangle and be private (double)")
     void widthAndHeightFieldsShouldExistAndBePrivate() throws Exception {
       Field width = Rectangle.class.getDeclaredField("width");
       Field height = Rectangle.class.getDeclaredField("height");
@@ -118,6 +132,7 @@ class AbstractionRefactorTest {
     }
 
     @Test
+    @DisplayName("Rectangle.area() should compute width x height")
     void area_shouldComputeWidthTimesHeight() {
       Rectangle rectangle = new Rectangle("R1", 4.0, 5.0);
 
@@ -125,6 +140,7 @@ class AbstractionRefactorTest {
     }
 
     @Test
+    @DisplayName("Rectangle.getDetails() should mention 'Rectangle' and display the correct area")
     void getDetails_shouldMentionRectangleAndCorrectArea() {
       Rectangle rectangle = new Rectangle("Box", 2.0, 6.0);
 
