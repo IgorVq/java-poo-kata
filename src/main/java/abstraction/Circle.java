@@ -1,19 +1,15 @@
 package abstraction;
 
-public class Circle {
-    private String name;
+public class Circle extends Shape {
     private double radius;
 
     public Circle(String name, double radius) {
-        this.name = name;
+        super(name);
         this.radius = radius;
     }
 
+    @Override
     public double area() {
-        return 0.0; // incorrect on purpose for the exercise (should be Math.PI * r^2)
-    }
-
-    public String getDetails() {
-        return name + " (Circle) - Area: " + area();
+        return Math.PI * radius * radius;
     }
 }

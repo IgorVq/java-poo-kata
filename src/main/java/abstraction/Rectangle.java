@@ -1,21 +1,17 @@
 package abstraction;
 
-public class Rectangle {
-    private String name;
+public class Rectangle extends Shape {
     private double width;
     private double height;
 
     public Rectangle(String name, double width, double height) {
-        this.name = name;
+        super(name);
         this.width = width;
         this.height = height;
     }
 
+    @Override
     public double area() {
-        return 0.0; // incorrect on purpose for the exercise (should be width * height)
-    }
-
-    public String getDetails() {
-        return name + " (Rectangle) - Area: " + area();
+        return width * height;
     }
 }
